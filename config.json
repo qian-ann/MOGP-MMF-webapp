@@ -1,0 +1,25 @@
+{
+  "prott5": {
+    "directory": "./models/prott5"
+  },
+  "saprot": {
+    "directory": "./models/saprot"
+  },
+  "hmm": {
+    "db_prefix": "./models/hmm/uniclust30_2018_08/uniclust30_2018_08",
+    "hhblits": "hhblits",
+    "hhmake": "hhmake",
+    "iterations": 4,
+    "evalue": 0.001,
+    "threads": 8,
+    "timeout_seconds": 1800
+  },
+  "pssm": {
+    "db_prefix": "./models/pssm/uniref90/uniref90",
+    "psiblast": "psiblast",
+    "iterations": 3,
+    "evalue": 0.001,
+    "threads": 8,
+    "timeout_seconds": 1800
+  }
+}

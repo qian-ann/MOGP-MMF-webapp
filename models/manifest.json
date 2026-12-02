@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "feature_id": "F01",
+  "feature_seed": 2387,
+  "gp_run": "G01",
+  "source_archive_sha256": "5656ea9d05a6a368f61351328b006d296b3afa2ba590e16b804f4227d9f71adf",
+  "eligible_sources": [
+    "T5"
+  ],
+  "eligible_programs": 9,
+  "original_front_programs": 39,
+  "sequence_limit": 700,
+  "max_sequences": 8,
+  "prott5_precision": "float32",
+  "modes": {
+    "low_complexity": {
+      "expression": "Root1(T5CNN1)",
+      "validation_q8": 0.78685,
+      "F": 1,
+      "V": 1,
+      "L": 2,
+      "terminals": [
+        "T5CNN1"
+      ],
+      "sources": [
+        "T5"
+      ],
+      "qc": 11.28,
+      "qc_default": 11.28,
+      "label": "Fast",
+      "decoder": "decoders/low_complexity.npy",
+      "decoder_sha256": "f8e3becf639802c59a2b0f00a723ce9574128bfe44492e24041a76235bb95a16"
+    },
+    "balanced": {
+      "expression": "Root2(T5CNN1, T5CNN2)",
+      "validation_q8": 0.79197,
+      "F": 2,
+      "V": 1,
+      "L": 3,
+      "terminals": [
+        "T5CNN1",
+        "T5CNN2"
+      ],
+      "sources": [
+        "T5"
+      ],
+      "qc": 12.47,
+      "qc_default": 12.47,
+      "label": "Balanced",
+      "decoder": "decoders/balanced.npy",
+      "decoder_sha256": "93e716de5101ef2e008a90e33ab0a169b71d11706a40c6b10e21e0ffe54e23e4"
+    },
+    "high_performance": {
+      "expression": "Root1(W_Add(Mul(T5CNN2, T5CNN1), 3, T5RNN2, 3))",
+      "validation_q8": 0.7936,
+      "F": 3,
+      "V": 1,
+      "L": 8,
+      "terminals": [
+        "T5CNN1",
+        "T5CNN2",
+        "T5RNN2"
+      ],
+      "sources": [
+        "T5"
+      ],
+      "qc": 14.08,
+      "qc_default": 14.08,
+      "label": "High performance",
+      "decoder": "decoders/high_performance.npy",
+      "decoder_sha256": "a9594b50bc84cc0dcb69c77e315448ecd9f70cf3bd6d881735a070354c9fa9b6"
+    }
+  },
+  "files": {
+    "crnn/modelpara_T5CNN1.pth": {
+      "bytes": 13498143,
+      "sha256": "1ad660f027d7b47526228c024ea737079b2318afb5d81a3cf58f79acbb2f2313",
+      "storage": "hardlink"
+    },
+    "crnn/modelpara_T5CNN2.pth": {
+      "bytes": 20590271,
+      "sha256": "d2aee9e88780d8c45d4f7e362e15238b23b9b8b7a8af2d5e24dc217aab63582e",
+      "storage": "hardlink"
+    },
+    "crnn/modelpara_T5RNN2.pth": {
+      "bytes": 39550569,
+      "sha256": "2d6b756a6fbd2f8e982e634b1f441fd18650a13db725818db7dc6116ae55bc31",
+      "storage": "hardlink"
+    },
+    "prott5/config.json": {
+      "bytes": 546,
+      "storage": "copy",
+      "sha256": "899fe63bf0178fd23583eca238ade81d56a1779c344741f391c3902855c64b77"
+    },
+    "prott5/pytorch_model.bin": {
+      "bytes": 11275562724,
+      "storage": "copy"
+    },
+    "prott5/spiece.model": {
+      "bytes": 237990,
+      "storage": "copy",
+      "sha256": "74da7b4afcde53faa570114b530c726135bdfcdb813dec3abfb27f9d44db7324"
+    },
+    "prott5/tokenizer_config.json": {
+      "bytes": 24,
+      "storage": "copy",
+      "sha256": "a5064475340d80a560463f49921407d901eef3e89667a931eb81a186633eff4b"
+    },
+    "prott5/special_tokens_map.json": {
+      "bytes": 1786,
+      "storage": "copy",
+      "sha256": "4720c0fddbe4c5991334f85ad7073d9bd0a294a8ba4641a2f8dab614ca825949"
+    }
+  }
+}

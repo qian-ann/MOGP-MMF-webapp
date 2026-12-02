@@ -1,0 +1,6 @@
+numpy==1.23.5
+deap==1.4.1
+sentencepiece==0.1.99
+protobuf==3.20.3
+transformers==4.44.2
+tokenizers==0.19.1

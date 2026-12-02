@@ -1,0 +1,20 @@
+digraph runtime {
+  graph [rankdir=TB, bgcolor=white, pad=0.05, nodesep=0.28, ranksep=0.19, fontname="DejaVu Sans", outputorder=edgesfirst]
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.12,0.06", color="#526b80", penwidth=1.2, fontcolor="#1a344a"]
+  edge [color="#526b80", arrowsize=0.75, penwidth=1.1]
+  browser [fillcolor="#eef6fa", label="Browser request\nFASTA, feature space and operating mode"]
+  select [fillcolor="#deedf7", label="Prediction server\nValidate FASTA and resolve the frozen program\nLoad the program's required representation sources"]
+  searches [fillcolor="#f3f6f8", label="Profile searches (host)\nHHblits + HHmake: HMM\nPSI-BLAST: PSSM"]
+  plms [fillcolor="#f3f6f8", label="Sequence encoders (GPU)\nProtT5 and SaProt-Seq\nProtT5 only uses this branch"]
+  features [fillcolor="#e5f1ed", label="Feature extraction (GPU)\nRun the CNN/RNN blocks used by the selected tree"]
+  fused [fillcolor="#e5f1ed", label="Prediction (GPU)\nExecute the GP tree and least-squares decoder"]
+  result [fillcolor="#eef6fa", label="Browser result\nEight-state residue track, GP expression and TSV export"]
+  browser -> select
+  select -> searches
+  select -> plms
+  {rank=same; searches; plms}
+  searches -> features
+  plms -> features
+  features -> fused
+  fused -> result
+}
