@@ -17,70 +17,76 @@
   "prott5_precision": "float32",
   "modes": {
     "low_complexity": {
-      "expression": "Root1(T5CNN1)",
-      "validation_q8": 0.78685,
-      "F": 1,
-      "V": 1,
-      "L": 2,
+      "expression": "Root3(T5CNN2, Mul(T5CNN2, LoGF(Mean(PSSMRNN2, 3), 3)), PSSMRNN2)",
+      "validation_q8": 0.79415,
+      "F": 2,
+      "V": 2,
+      "L": 10,
       "terminals": [
-        "T5CNN1"
+        "T5CNN2",
+        "PSSMRNN2"
       ],
       "sources": [
+        "PSSM",
         "T5"
       ],
-      "qc": 11.28,
-      "qc_default": 11.28,
-      "label": "Fast",
-      "decoder": "decoders/low_complexity.npy",
-      "decoder_sha256": "f8e3becf639802c59a2b0f00a723ce9574128bfe44492e24041a76235bb95a16",
+      "qc": 15,
+      "qc_default": 15,
+      "label": "Low complexity",
+      "decoder": "decoders/mmf_low_complexity.npy",
+      "decoder_sha256": "934379d05c5e22d5c214e518fef8de02706eed8543d5a7ed544ab2c01d9789ed",
       "reused_from": "prott5/low_complexity"
     },
     "balanced": {
-      "expression": "Root1(W_Add(Mul(T5CNN2, T5CNN1), 3, T5RNN2, 3))",
-      "validation_q8": 0.7936,
-      "F": 3,
-      "V": 1,
-      "L": 8,
+      "expression": "Root3(LET(T5CNN2, MaxPF3(T5RNN1, PSSMRNN2, HMMCNN2)), PSSMRNN2, LET(GRT(PSSMRNN2, MaxPF2(T5CNN1, T5RNN1)), GRT(GRT(ReLU(HMMCNN2), T5CNN2), T5CNN1)))",
+      "validation_q8": 0.79848,
+      "F": 5,
+      "V": 3,
+      "L": 20,
       "terminals": [
-        "T5CNN1",
-        "T5CNN2",
-        "T5RNN2"
-      ],
-      "sources": [
-        "T5"
-      ],
-      "qc": 14.08,
-      "qc_default": 14.08,
-      "label": "Balanced",
-      "decoder": "decoders/mmf_balanced.npy",
-      "decoder_sha256": "a9594b50bc84cc0dcb69c77e315448ecd9f70cf3bd6d881735a070354c9fa9b6"
-    },
-    "high_performance": {
-      "expression": "Root2(Mul(GRT(PSSMRNN2, T5CNN2), W_Add(GRT(HMMRNN2, T5RNN1), 9, W_Add(T5RNN1, 4, Mul(GRT(W_Add(HMMRNN2, 5, PSSMRNN2, 6), SaCNN1), W_Add(T5RNN1, 10, PSSMRNN2, 9)), 4), 7)), W_Add(W_Add(W_Add(HMMRNN2, 5, PSSMRNN2, 5), 10, W_Add(PSSMCNN1, 3, Mul(W_Add(W_Add(HMMRNN2, 10, Mul(T5CNN2, T5CNN1), 4), 5, W_Sub(LoGF(PSSMCNN1, 1), 8, W_Sub(T5CNN2, 3, T5CNN2, 7), 6), 1), T5CNN1), 4), 4), 10, Mul(T5CNN2, T5CNN1), 4))",
-      "validation_q8": 0.80362,
-      "F": 7,
-      "V": 4,
-      "L": 69,
-      "terminals": [
-        "HMMRNN2",
-        "PSSMCNN1",
-        "PSSMRNN2",
-        "T5CNN1",
         "T5CNN2",
         "T5RNN1",
-        "SaCNN1"
+        "PSSMRNN2",
+        "HMMCNN2",
+        "T5CNN1"
       ],
       "sources": [
         "HMM",
         "PSSM",
-        "T5",
-        "Sa"
+        "T5"
       ],
-      "qc": 54.43,
-      "qc_default": 54.43,
+      "qc": 28,
+      "qc_default": 28,
+      "label": "Balanced",
+      "decoder": "decoders/mmf_balanced.npy",
+      "decoder_sha256": "ad14d79cb97a32432a4cb388f89aa5b25467ea22a5d3a7edd1c9d7686249f782"
+    },
+    "high_performance": {
+      "expression": "Root3(GRT(PSSMRNN2, T5RNN1), ReLU(T5CNN1), GRT(W_Add(W_Add(FFT(FFT(T5CNN1, 2), 2), 3, Mul(HMMRNN2, ReLU(PSSMRNN2)), 4), 7, Mul(Mul(HMMCNN2, HMMRNN2), MaxPF2(ReLU(FFT(T5RNN2, 2)), W_Sub(T5CNN1, 8, HMMCNN2, 10))), 1), Mul(ReLU(T5CNN2), W_Add(HMMRNN2, 6, W_Add(W_Add(PSSMRNN1, 4, PSSMRNN2, 7), 8, Mul(T5CNN2, T5CNN1), 4), 5))))",
+      "validation_q8": 0.80151,
+      "F": 8,
+      "V": 3,
+      "L": 54,
+      "terminals": [
+        "PSSMRNN2",
+        "T5RNN1",
+        "T5CNN1",
+        "HMMRNN2",
+        "HMMCNN2",
+        "T5RNN2",
+        "PSSMRNN1",
+        "T5CNN2"
+      ],
+      "sources": [
+        "HMM",
+        "PSSM",
+        "T5"
+      ],
+      "qc": 42,
+      "qc_default": 42,
       "label": "High performance",
       "decoder": "decoders/mmf_high_performance.npy",
-      "decoder_sha256": "5b5fb9f7d355cbdf31efa6d5c84590f79ebf09172e9fab1ac13bcbc046ddc50d"
+      "decoder_sha256": "6709310167bcbb0f0010ca51a4fb95b0ae8dac144a629de731abec9c2d27efaa"
     }
   },
   "files": {
@@ -123,6 +129,17 @@
       "bytes": 39550569,
       "sha256": "2d6b756a6fbd2f8e982e634b1f441fd18650a13db725818db7dc6116ae55bc31",
       "storage": "hardlink"
+    },
+    "crnn/modelpara_HMMCNN2.pth": {
+      "bytes": 17506049,
+      "sha256": "941ce489c3909a7c5ae6017a2b31c842c9d703374d97f8bae17cd755f0b1a2ac",
+      "storage": "copy"
+    },
+    "crnn/modelpara_PSSMRNN1.pth": {
+      "bytes": 17538031,
+      "sha256": "b7686518178b2121e4988c97bd474bff9a2bb34c3cecd5ef4e6af461b046b0ec",
+      "storage": "copy"
     }
-  }
+  },
+  "fig6_tree_source": "Original manuscript Fig. 6; programs and archived decoders resolved from MoGP; deployment decoders fitted on F01/CB6133 training samples."
 }

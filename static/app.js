@@ -234,6 +234,7 @@ readJson("/api/config").then((value) => {
   for (const [key, profile] of Object.entries(config.profiles)) {
     featureSpace.add(new Option(profile.label, key));
   }
+  featureSpace.value = "mmf";
   renderModes();
   byId("open-settings").hidden = !config.can_configure;
   featureSpace.disabled = false;

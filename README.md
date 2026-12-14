@@ -8,23 +8,27 @@ The browser submits a FASTA sequence, feature space, and prediction mode. The se
 
 ![MOGP-MMF webapp execution flow](docs/assets/webapp_runtime.svg)
 
-The ProtT5-only feature space uses ProtT5. In the paper feature space, the High performance model uses HMM, PSSM, ProtT5, and SaProt; modes whose selected program uses only ProtT5 do not run the other feature extractors.
+The Paper feature space is selected by default. Its Low complexity, Balanced, and High performance modes use the same three GP expressions shown in manuscript Fig. 6. The separate ProtT5 only feature space remains available and continues to use its bundled ProtT5 programs.
 
 ## Example webapp screen
 
-The screenshot shows a completed Balanced prediction for the bundled 129-residue example in ProtT5-only mode. The result panel displays the residue-level Q8 annotation track and legend, selected GP expression, and TSV export control.
+The screenshot shows the default Paper feature space and its three complexity modes for the bundled 129-residue example. The app also retains a completed ProtT5-only prediction example below.
+
+![Paper feature space selected by default with the Fig. 6 complexity modes](docs/assets/webapp_paper_demo.png)
+
+The ProtT5-only demo remains available as a separate feature space.
 
 ![Completed ProtT5-only Balanced prediction in the MOGP-MMF webapp](docs/assets/webapp_prott5_demo.png)
 
 ## Choose a feature space
 
-| Feature space | Fast | Balanced | High performance |
+| Feature space | Low complexity | Balanced | High performance |
 | --- | --- | --- | --- |
-| **ProtT5 only** (default) | ProtT5 | ProtT5 | ProtT5 |
-| **Paper feature space** | ProtT5 | ProtT5 | HMM, PSSM, ProtT5, SaProt |
+| **Paper feature space** (default) | Fig. 6 Low tree | Fig. 6 Balanced tree | Fig. 6 High tree |
+| **ProtT5 only** | ProtT5 | ProtT5 | ProtT5 |
 
 - **ProtT5 only** is the quickest setup. After installing the Python dependencies, the only external model to download is ProtT5. The app includes the trained CRNN checkpoints, GP programs, and decoders.
-- **Paper feature space** adds the four-feature High performance option. For this option, install HH-suite and BLAST+, prepare the HMM and PSSM databases, and download the SaProt model in addition to ProtT5. Fast shares the same ProtT5 program in both feature spaces. The app runs only the feature extractors required by the selected program.
+- **Paper feature space** deploys the three original Fig. 6 GP expressions. Low complexity, Balanced, and High use the feature blocks required by their respective frozen programs. Configure the corresponding profile databases and pretrained encoders before using modes that need them.
 
 ## Install and start
 
@@ -40,7 +44,7 @@ python -m pip install -r requirements.txt
 python -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))'
 ```
 
-[requirements.txt](requirements.txt) lists NumPy, DEAP, SentencePiece, protobuf, and the compatible Transformers and Tokenizers versions. This copy does not include ProtT5 model files; download them into `./models/prott5` as described in [models/prott5/README.md](models/prott5/README.md), then launch the server from the app directory.
+[requirements.txt](requirements.txt) lists NumPy, DEAP, SentencePiece, protobuf, and the compatible Transformers and Tokenizers versions. With the ProtT5 files under `./models/prott5`, launch the server from the app directory.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 ./serve.sh

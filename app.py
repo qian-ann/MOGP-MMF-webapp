@@ -85,7 +85,7 @@ def make_handler(deployment, example):
                 if not isinstance(payload, dict) or not all(isinstance(payload.get(key), str) for key in ("fasta", "mode")):
                     raise ValueError("Provide FASTA text and a prediction mode.")
                 mode = payload["mode"]
-                profile = payload.get("profile", "prott5")
+                profile = payload.get("profile", "mmf")
                 if not isinstance(profile, str):
                     raise ValueError("Select a valid feature space.")
                 deployment.mode(profile, mode)
