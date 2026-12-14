@@ -12,13 +12,9 @@ The Paper feature space is selected by default. Its Low complexity, Balanced, an
 
 ## Example webapp screen
 
-The screenshot shows the default Paper feature space and its three complexity modes for the bundled 129-residue example. The app also retains a completed ProtT5-only prediction example below.
+The single example figure shows the default Paper feature space and its three complexity modes alongside a completed prediction for bundled demo protein 8REH_1_A. The prediction view uses the separate ProtT5-only feature space; that feature space remains available in the app.
 
-![Paper feature space selected by default with the Fig. 6 complexity modes](docs/assets/webapp_paper_demo.png)
-
-The ProtT5-only demo remains available as a separate feature space.
-
-![Completed ProtT5-only Balanced prediction in the MOGP-MMF webapp](docs/assets/webapp_prott5_demo.png)
+![Default Paper feature space and completed demo protein prediction](docs/assets/webapp_paper_demo.jpg)
 
 ## Choose a feature space
 
