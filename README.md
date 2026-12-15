@@ -8,23 +8,21 @@ The browser submits a FASTA sequence, feature space, and prediction mode. The se
 
 ![MOGP-MMF webapp execution flow](docs/assets/webapp_runtime.svg)
 
-The Paper feature space is selected by default. Its Low complexity, Balanced, and High performance modes use the same three GP expressions shown in manuscript Fig. 6. The separate ProtT5 only feature space remains available and continues to use its bundled ProtT5 programs.
+The Paper feature space is selected by default. Its Low complexity, Balanced, and High performance modes use the F02/G04 trees in Fig. 6 of manuscript revision 5, with their matching F02 extractors and fitted decoders. The separate ProtT5 only feature space uses its bundled F01 programs.
 
 ## Example webapp screen
 
-The single example figure shows the default Paper feature space and its three complexity modes alongside a completed prediction for bundled demo protein 8REH_1_A. The prediction view uses the separate ProtT5-only feature space; that feature space remains available in the app.
-
-![Default Paper feature space and completed demo protein prediction](docs/assets/webapp_paper_demo.jpg)
+Use **Load example** to populate the input with demo protein 8REH_1_A. In the default Paper feature space, Low complexity can run with the ProtT5 model alone.
 
 ## Choose a feature space
 
 | Feature space | Low complexity | Balanced | High performance |
 | --- | --- | --- | --- |
-| **Paper feature space** (default) | Fig. 6 Low tree | Fig. 6 Balanced tree | Fig. 6 High tree |
+| **Paper feature space** (default) | Fig. 6 Low tree · ProtT5 | Fig. 6 Balanced tree · HMM + ProtT5 | Fig. 6 High tree · HMM + PSSM + ProtT5 + SaProt |
 | **ProtT5 only** | ProtT5 | ProtT5 | ProtT5 |
 
 - **ProtT5 only** is the quickest setup. After installing the Python dependencies, the only external model to download is ProtT5. The app includes the trained CRNN checkpoints, GP programs, and decoders.
-- **Paper feature space** deploys the three original Fig. 6 GP expressions. Low complexity, Balanced, and High use the feature blocks required by their respective frozen programs. Configure the corresponding profile databases and pretrained encoders before using modes that need them.
+- **Paper feature space** runs the feature blocks needed by each frozen program. Configure the sequence profile databases and pretrained encoders required by the selected mode.
 
 ## Install and start
 
@@ -117,4 +115,4 @@ For example, if the BLAST alias file is `/data/blast/uniref90/uniref90.pal`, ent
 
 ## Bundled prediction files
 
-The [ProtT5 catalogue](models/manifest.json) and [paper feature catalogue](models/manifest_mmf.json) list the deployed programs, their required features, validation Q8, program size, and model file fingerprints. The trained checkpoints and least-squares decoders ship in `models/crnn/` and `models/decoders/`.
+The [ProtT5 catalogue](models/manifest.json) and [paper feature catalogue](models/manifest_mmf.json) record feature requirements, validation Q8, tree size, and file fingerprints. F01 extractor checkpoints are in `models/crnn/`, F02 checkpoints are in `models/crnn/F02/`, and the fitted decoders are in `models/decoders/`.

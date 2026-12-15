@@ -87,6 +87,12 @@ def relu(values):
     return normalize(torch.relu(values))
 
 
+def signed_log(values):
+    # The archived GP primitive uses log(x + epsilon) on nonnegative inputs.
+    magnitude = torch.log(torch.abs(values) + values.new_tensor(1e-4))
+    return normalize(torch.where(values >= 0, magnitude, -magnitude))
+
+
 def fft1(values, mode):
     transformed = torch.fft.fft(values, dim=0)
     return normalize(torch.abs(transformed) if int(mode) == 1 else torch.angle(transformed))
@@ -123,6 +129,7 @@ def primitive_set():
     pset.addPrimitive(mean_filter, [Feature, WindowSize], Feature, name="Mean")
     pset.addPrimitive(cosine, [Feature], Feature, name="Cos")
     pset.addPrimitive(relu, [Feature], Feature, name="ReLU")
+    pset.addPrimitive(signed_log, [Feature], Feature, name="Log")
     pset.addPrimitive(fft1, [Feature, WindowSize], Feature, name="FFT")
     pset.addPrimitive(gaussian_laplace, [Feature, FilterWidth], Feature, name="LoGF")
     return pset

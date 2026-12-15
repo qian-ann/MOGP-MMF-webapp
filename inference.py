@@ -181,7 +181,8 @@ class Deployment:
         spec = self.mode(profile, role)
         extractors = {}
         for name in spec["terminals"]:
-            relative = f"crnn/modelpara_{name}.pth"
+            directory = catalogue.get("checkpoint_directory", "crnn")
+            relative = f"{directory}/modelpara_{name}.pth"
             path = self.bundle / relative
             expected = catalogue["files"][relative]["sha256"]
             checkpoint = name, catalogue["feature_seed"], expected

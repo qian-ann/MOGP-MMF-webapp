@@ -1,145 +1,125 @@
 {
   "schema": 1,
-  "feature_id": "F01",
-  "feature_seed": 2387,
-  "gp_run": "G01",
-  "source_archive_sha256": "5656ea9d05a6a368f61351328b006d296b3afa2ba590e16b804f4227d9f71adf",
+  "feature_id": "F02",
+  "feature_seed": 7529,
+  "gp_run": "G04",
+  "checkpoint_directory": "crnn/F02",
+  "source_archive_sha256": "f4ba5f1ada24abfd7e198901dc63a292d349a76183fa18d6cacfab458287b17c",
   "eligible_sources": [
     "HMM",
     "PSSM",
     "T5",
     "Sa"
   ],
-  "eligible_programs": 39,
-  "original_front_programs": 39,
+  "eligible_programs": 33,
+  "original_front_programs": 41,
   "sequence_limit": 700,
   "max_sequences": 8,
   "prott5_precision": "float32",
   "modes": {
     "low_complexity": {
-      "expression": "Root3(T5CNN2, Mul(T5CNN2, LoGF(Mean(PSSMRNN2, 3), 3)), PSSMRNN2)",
-      "validation_q8": 0.79415,
-      "F": 2,
-      "V": 2,
-      "L": 10,
+      "expression": "Root1(T5CNN2)",
+      "validation_q8": 0.78818,
+      "F": 1,
+      "V": 1,
+      "L": 2,
       "terminals": [
-        "T5CNN2",
-        "PSSMRNN2"
-      ],
-      "sources": [
-        "PSSM",
-        "T5"
-      ],
-      "qc": 15,
-      "qc_default": 15,
-      "label": "Low complexity",
-      "decoder": "decoders/mmf_low_complexity.npy",
-      "decoder_sha256": "934379d05c5e22d5c214e518fef8de02706eed8543d5a7ed544ab2c01d9789ed",
-      "reused_from": "prott5/low_complexity"
-    },
-    "balanced": {
-      "expression": "Root3(LET(T5CNN2, MaxPF3(T5RNN1, PSSMRNN2, HMMCNN2)), PSSMRNN2, LET(GRT(PSSMRNN2, MaxPF2(T5CNN1, T5RNN1)), GRT(GRT(ReLU(HMMCNN2), T5CNN2), T5CNN1)))",
-      "validation_q8": 0.79848,
-      "F": 5,
-      "V": 3,
-      "L": 20,
-      "terminals": [
-        "T5CNN2",
-        "T5RNN1",
-        "PSSMRNN2",
-        "HMMCNN2",
-        "T5CNN1"
-      ],
-      "sources": [
-        "HMM",
-        "PSSM",
-        "T5"
-      ],
-      "qc": 28,
-      "qc_default": 28,
-      "label": "Balanced",
-      "decoder": "decoders/mmf_balanced.npy",
-      "decoder_sha256": "ad14d79cb97a32432a4cb388f89aa5b25467ea22a5d3a7edd1c9d7686249f782"
-    },
-    "high_performance": {
-      "expression": "Root3(GRT(PSSMRNN2, T5RNN1), ReLU(T5CNN1), GRT(W_Add(W_Add(FFT(FFT(T5CNN1, 2), 2), 3, Mul(HMMRNN2, ReLU(PSSMRNN2)), 4), 7, Mul(Mul(HMMCNN2, HMMRNN2), MaxPF2(ReLU(FFT(T5RNN2, 2)), W_Sub(T5CNN1, 8, HMMCNN2, 10))), 1), Mul(ReLU(T5CNN2), W_Add(HMMRNN2, 6, W_Add(W_Add(PSSMRNN1, 4, PSSMRNN2, 7), 8, Mul(T5CNN2, T5CNN1), 4), 5))))",
-      "validation_q8": 0.80151,
-      "F": 8,
-      "V": 3,
-      "L": 54,
-      "terminals": [
-        "PSSMRNN2",
-        "T5RNN1",
-        "T5CNN1",
-        "HMMRNN2",
-        "HMMCNN2",
-        "T5RNN2",
-        "PSSMRNN1",
         "T5CNN2"
       ],
       "sources": [
-        "HMM",
-        "PSSM",
         "T5"
       ],
-      "qc": 42,
-      "qc_default": 42,
+      "qc": 11.2,
+      "qc_default": 11.2,
+      "label": "Low complexity",
+      "decoder": "decoders/mmf_low_complexity.npy",
+      "decoder_sha256": "159d68ea3a8e230e9fe095ff0209d46f08019f728f1f100cd806dcefcd3e657e"
+    },
+    "balanced": {
+      "expression": "Root3(Log(T5CNN2), T5CNN1, ReLU(W_Add(GRT(HMMRNN2, Mul(ReLU(T5CNN2), W_Add(HMMRNN2, 7, T5CNN1, 5))), 6, T5RNN1, 5)))",
+      "validation_q8": 0.80079,
+      "F": 4,
+      "V": 2,
+      "L": 19,
+      "terminals": [
+        "HMMRNN2",
+        "T5CNN1",
+        "T5CNN2",
+        "T5RNN1"
+      ],
+      "sources": [
+        "HMM",
+        "T5"
+      ],
+      "qc": 25.9,
+      "qc_default": 25.9,
+      "label": "Balanced",
+      "decoder": "decoders/mmf_balanced.npy",
+      "decoder_sha256": "8626151c58330b568634482218fd8c688ecf5bd2d7774d4f8238d87d5a8c638b"
+    },
+    "high_performance": {
+      "expression": "Root3(T5RNN1, T5CNN1, ReLU(W_Add(GRT(LoGF(MaxPF2(Log(SaCNN2), MaxPF2(T5CNN2, T5CNN2)), 4), Mul(ReLU(GRT(PSSMRNN2, T5CNN2)), W_Add(HMMRNN2, 7, W_Add(W_Add(PSSMRNN1, 2, PSSMRNN2, 4), 9, Mul(T5CNN2, T5CNN1), 9), 5))), 7, PSSMRNN1, 4)))",
+      "validation_q8": 0.80364,
+      "F": 7,
+      "V": 4,
+      "L": 37,
+      "terminals": [
+        "HMMRNN2",
+        "PSSMRNN1",
+        "PSSMRNN2",
+        "T5CNN1",
+        "T5CNN2",
+        "T5RNN1",
+        "SaCNN2"
+      ],
+      "sources": [
+        "HMM",
+        "PSSM",
+        "T5",
+        "Sa"
+      ],
+      "qc": 50.7,
+      "qc_default": 50.7,
       "label": "High performance",
       "decoder": "decoders/mmf_high_performance.npy",
-      "decoder_sha256": "6709310167bcbb0f0010ca51a4fb95b0ae8dac144a629de731abec9c2d27efaa"
+      "decoder_sha256": "5f570fcdff1ae7879cd522fdd98244d424f415e8c124905d76087b2c7de59be9"
     }
   },
   "files": {
-    "crnn/modelpara_HMMRNN2.pth": {
-      "bytes": 36466364,
-      "sha256": "fae113ddc8824c5e3ece91a8f443f0225ff9e3621509f30742603c809799c5a5",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_PSSMCNN1.pth": {
-      "bytes": 10417091,
-      "sha256": "456ce394928794557e5be8c5f57864d742c503b197e82dcba055e3ec7871407e",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_PSSMRNN2.pth": {
-      "bytes": 36469583,
-      "sha256": "2ddae2caba491dda1a43e0e6f4a3c5481698e6fe5b49d1eaff8521cf1b2e63bd",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_SaCNN1.pth": {
-      "bytes": 11826975,
-      "sha256": "26e6529f1d0bed24b4378f74ae6e9c2cbd05bc3aac2f1814b2db84f9da005bff",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_T5CNN1.pth": {
-      "bytes": 13498143,
-      "sha256": "1ad660f027d7b47526228c024ea737079b2318afb5d81a3cf58f79acbb2f2313",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_T5CNN2.pth": {
+    "crnn/F02/modelpara_T5CNN2.pth": {
       "bytes": 20590271,
-      "sha256": "d2aee9e88780d8c45d4f7e362e15238b23b9b8b7a8af2d5e24dc217aab63582e",
+      "sha256": "611047596fb5a5d8c64a22e49e4448c320a65d7ef3a64f722987349f92c6a045",
       "storage": "hardlink"
     },
-    "crnn/modelpara_T5RNN1.pth": {
+    "crnn/F02/modelpara_HMMRNN2.pth": {
+      "bytes": 36466364,
+      "sha256": "d43d82923116369b94244ee7cfb73772b44081fb70c27a18db1e2ff2020d061e",
+      "storage": "hardlink"
+    },
+    "crnn/F02/modelpara_T5CNN1.pth": {
+      "bytes": 13498143,
+      "sha256": "9b330408ebb9404c9457ca985c5972c05463a5a9fff7f7522b51b3cfc2063b19",
+      "storage": "hardlink"
+    },
+    "crnn/F02/modelpara_T5RNN1.pth": {
       "bytes": 20619065,
-      "sha256": "b5941d7203430c3f68b57346a08f7c43e587d3b1c4a40548a0a58821118efdde",
+      "sha256": "990153dfe05611fa75394aaf9010e19ce7468c83d5205b39064b3a8349788870",
       "storage": "hardlink"
     },
-    "crnn/modelpara_T5RNN2.pth": {
-      "bytes": 39550569,
-      "sha256": "2d6b756a6fbd2f8e982e634b1f441fd18650a13db725818db7dc6116ae55bc31",
-      "storage": "hardlink"
-    },
-    "crnn/modelpara_HMMCNN2.pth": {
-      "bytes": 17506049,
-      "sha256": "941ce489c3909a7c5ae6017a2b31c842c9d703374d97f8bae17cd755f0b1a2ac",
-      "storage": "copy"
-    },
-    "crnn/modelpara_PSSMRNN1.pth": {
+    "crnn/F02/modelpara_PSSMRNN1.pth": {
       "bytes": 17538031,
-      "sha256": "b7686518178b2121e4988c97bd474bff9a2bb34c3cecd5ef4e6af461b046b0ec",
-      "storage": "copy"
+      "sha256": "375f0b64eafd10ddb109575a30f9a8cdb744c9bcb505f4c7e9a1ba435065d2e1",
+      "storage": "hardlink"
+    },
+    "crnn/F02/modelpara_PSSMRNN2.pth": {
+      "bytes": 36469583,
+      "sha256": "5b969fcf202246e2c68b022562709b0213e2222b7fea9b0051f3fa25fd439543",
+      "storage": "hardlink"
+    },
+    "crnn/F02/modelpara_SaCNN2.pth": {
+      "bytes": 18919103,
+      "sha256": "e879b65e04944533d022650f9a869d432a4823f1e93196f3fcb0beaa05885931",
+      "storage": "hardlink"
     }
-  },
-  "fig6_tree_source": "Original manuscript Fig. 6; programs and archived decoders resolved from MoGP; deployment decoders fitted on F01/CB6133 training samples."
+  }
 }
